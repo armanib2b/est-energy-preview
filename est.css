@@ -37,3 +37,5 @@ footer a{color:#fff}
 .cut{clip-path:polygon(0 0,100% 0,calc(100% - 64px) 100%,0 100%);width:100%;aspect-ratio:5/4;object-fit:cover}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media print{nav.top,.note,.noprint{display:none!important}}
+.lock{display:inline-flex;flex-direction:column;gap:7px;text-decoration:none;color:inherit}.lock img{height:34px;width:auto;align-self:flex-start}.lock span{font:600 .62rem/1 Figtree;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+.lock.big img{height:58px}.lock.big span{font-size:.86rem;letter-spacing:.27em}
