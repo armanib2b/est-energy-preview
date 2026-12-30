@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Free solar deal review | EST Energy Solutions</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../est.css">
+<style>
+body{background:var(--pale);min-height:100vh}main{width:min(720px,100% - 32px);margin:44px auto 80px}
+.box{background:#fff;padding:clamp(26px,6vw,52px)}
+.prog{display:flex;gap:5px;margin-bottom:34px}.prog i{flex:1;height:9px;background:var(--line);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%);transition:background .3s}.prog i.on{background:var(--green)}
+h1{font-size:clamp(1.6rem,4.6vw,2.3rem)}.step{display:none}.step.on{display:block}
+.opts{display:grid;gap:10px;margin-top:26px}
+.opts button{text-align:left;font:600 1.06rem/1.3 Figtree;padding:18px 20px;background:#fff;color:var(--ink);border:2px solid var(--line);cursor:pointer;transition:.15s}
+.opts button:hover,.opts button.sel{border-color:var(--green);background:var(--pale)}
+label{display:block;font-weight:600;margin-top:18px}input,select{width:100%;margin-top:6px;font:400 1.05rem Figtree;padding:14px;border:2px solid var(--line);background:#fff;border-radius:0;color:var(--ink)}
+.back{background:none;border:0;font:600 1rem Figtree;text-decoration:underline;text-underline-offset:4px;cursor:pointer;margin-top:24px;padding:10px 0;color:var(--mute)}
+.res{border-left:9px solid var(--green);padding-left:20px;margin:28px 0}.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.slots button{font:600 1rem Figtree;min-height:52px;background:#fff;border:2px solid var(--line);color:var(--ink);cursor:pointer}.slots button:hover{border-color:var(--green)}
+ul{padding-left:20px;margin-top:10px}
+</style></head><body>
+<div class="note">Website preview by <a href="https://armanib2b.com">ArmaniB2B.com</a>. Nothing you enter here is sent or saved.</div>
+<nav class="top"><div class="w"><a class="logo" href="index.html" aria-label="EST Energy Solutions home"><img src="../img/mark.webp" alt="EST Energy Solutions"></a><span class="small mute">Free deal review</span></div></nav>
+<main><div class="box"><div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div id="q" aria-live="polite"></div></div></main>
+<script>
+const Q=[
+{k:'what',h:'What’s going on with your solar?',o:[['misled','The deal isn’t what I was told'],['gone','My installer went out of business'],['warranty','My warranty was voided'],['broken','My system isn’t working right'],['payment','I can’t keep up with the payment']]},
+{k:'pay',h:'How did you get your system?',o:[['loan','Solar loan'],['lease','Lease or monthly power agreement'],['cash','Paid cash'],['unsure','I’m not sure']]},
+{k:'works',h:'Is your system working today?',o:[['yes','Yes, it’s producing'],['some','It works, but not well'],['no','No, it’s down'],['never','It was never turned on']]},
+{k:'when',h:'When did you sign?',o:[['1','Less than a year ago'],['3','1 to 3 years ago'],['5','3 to 5 years ago'],['9','More than 5 years ago']]}];
+const A={},el=document.getElementById('q'),bars=document.querySelectorAll('.prog i');let n=0;
+const w=new URLSearchParams(location.search).get('what');if(Q[0].o.some(o=>o[0]===w)){A.what=w;n=1}
+function show(f){bars.forEach((b,i)=>b.classList.toggle('on',i<=Math.min(n,4)));
+ if(n<4){const q=Q[n];el.innerHTML=`<h1 tabindex="-1">${q.h}</h1><div class="opts">${q.o.map(o=>`<button data-v="${o[0]}" class="${A[q.k]===o[0]?'sel':''}">${o[1]}</button>`).join('')}</div>`+(n?'<button class="back">Go back</button>':'');
+  el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{A[q.k]=b.dataset.v;n++;show(1)})}
+ else if(n===4){el.innerHTML=`<h1 tabindex="-1">Where should we send your review?</h1><form><label>First name<input name="n" autocomplete="off" required></label><label>Phone or email<input name="c" autocomplete="off" required></label><label>Your state<input name="s" autocomplete="off" required></label><button class="btn" style="margin-top:28px">See my next step</button></form><button class="back">Go back</button>`;
+  el.querySelector('form').onsubmit=e=>{e.preventDefault();A.n=e.target.n.value;n++;show(1)}}
+ else{const fix=A.works!=='yes'||A.what==='broken',deal=A.pay!=='cash'||A.what!=='broken';
+  const t=fix&&deal?['Relief review plus a system check','We look at your agreement and your equipment on the same call, so you get one plan.']:fix?['System check','We find out what’s holding your system back and what it takes to fix it.']:['Relief review','We compare what you were promised with what you signed, then walk you through your options.'];
+  el.innerHTML=`<h1 tabindex="-1"></h1><div class="res"><h3>${t[0]}</h3><p class="mute">${t[1]}</p></div><h3>Pick a time to talk</h3><div class="slots">${['Tomorrow, 10 AM','Tomorrow, 2 PM','Tomorrow, 6 PM'].map(s=>`<button>${s}</button>`).join('')}</div><h3 style="margin-top:32px">Have these ready if you can</h3><ul class="mute"><li>Your solar contract</li><li>Your loan or lease papers</li><li>A recent electric bill</li><li>Texts or emails from the salesperson</li></ul><button class="back">Go back</button>`;
+  el.querySelector('h1').textContent=`Thanks, ${A.n}. Here’s your next step.`;
+  el.querySelectorAll('.slots button').forEach(b=>b.onclick=()=>{el.innerHTML='<h1 tabindex="-1">You’re booked.</h1><p class="lead">On the live site, this is where the homeowner gets a text and email confirmation, a reminder before the call, and a short video from EST about what to expect.</p><a class="btn" style="margin-top:28px" href="index.html">Back to the site</a>';el.querySelector('h1').focus()})}
+ const b=el.querySelector('.back');if(b)b.onclick=()=>{n--;show(1)};if(f)el.querySelector('h1').focus({preventScroll:true});}
+show();
+</script></body></html>
